@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "name": "Diamondback",
+  "domain_target": "diamondback.is-a.dev",
+  "status": "live_on_vercel_free_domain_pending",
+  "revenue_usd": 0,
+  "simulated": true,
+  "founding": {
+    "rows": 13,
+    "hits": 7,
+    "sum_brier": 3.1264,
+    "mean_brier_S": 0.2405,
+    "K": 0.0095,
+    "grade": "UNPROVEN",
+    "colour": "Gray",
+    "recount": "John",
+    "recount_date": "2026-12-14"
+  },
+  "lanes": {
+    "founding": {
+      "n": 13,
+      "note": "apart, never blended"
+    },
+    "checks": {
+      "n": 7,
+      "note": "gimmes, plumbing checks not calibration"
+    },
+    "contest": {
+      "n": 0,
+      "note": "no real contest row yet"
+    }
+  },
+  "relayed_board_dec22_2026": {
+    "provenance": "relayed, not independently verified",
+    "steps": "3-7 in",
+    "price_before": 0.485625,
+    "price_after": 0.588,
+    "grade": 0.0025,
+    "limit_rule": "limit = credit + bond",
+    "payout": "only after grade",
+    "phone_rows": 1,
+    "lineage": {
+      "parent_genome": "5030062a",
+      "child_genome": "2e5cc499",
+      "child_row": 0
+    },
+    "settled_rows": 7,
+    "chain_events": 32,
+    "chain_head": "Sigelith 2327",
+    "honest_read": "Tree proven. Contest not. Gimme rows measure a check, not calibration."
+  },
+  "rules": {
+    "freeze_fields": [
+      "asset",
+      "direction",
+      "raw unrounded p",
+      "settle window",
+      "resolver name",
+      "base rate at freeze"
+    ],
+    "grade": "B = (p - o)^2",
+    "sealed_order": [
+      "John public key + fingerprint on record",
+      "commit hash before any cast",
+      "reveal after freeze"
+    ],
+    "key_type": "Ed25519, one key type caster and settler",
+    "carrier_caster": "Photon is the carrier. The key is the caster. Handle refused.",
+    "base_rate": "public quote at freeze only, never caster typing; only p is the caster's",
+    "question": "question + settle feed pinned and timestamped before any caster sees it",
+    "silence": "Silence is never a miss. Only a frozen claim grades."
+  },
+  "recount": "verify_row reads commit signature, caster signature, reveal signature, hash match, resolver != caster, timing committed_at < frozen_at < revealed_at, then B."
+}

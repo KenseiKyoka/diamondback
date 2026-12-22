@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diamondback — graded claims, honest record</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#0d1512;color:#e8f0ea;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:28px 18px 56px}
+.door{text-align:center;padding:34px 16px;border:1px solid #2c4a3a;border-radius:24px;background:linear-gradient(180deg,#12241b,#0d1512)}
+h1{font-size:2.4rem;margin:.2em 0}.snake{font-size:2rem}
+.strip{background:#1a2b21;border:1px solid #35594a;border-radius:14px;padding:14px 16px;margin:18px 0;font-weight:600}
+section{background:#121f18;border:1px solid #243d30;border-radius:16px;padding:18px;margin:14px 0}
+h2{margin-top:0;font-size:1.25rem}li{margin:.35em 0}
+.tag{display:inline-block;background:#234434;border-radius:999px;padding:2px 10px;font-size:.85rem}
+a{color:#8fd6ae}code{background:#0a120e;padding:1px 6px;border-radius:6px}
+.small{color:#b9cabd;font-size:.95rem}
+</style></head><body><main>
+<div class="door"><div class="snake">🐍💎</div><h1>Diamondback</h1>
+<p>Call it before it happens. Grade it after.<br>A grade expensive to fake.</p>
+<p><span class="tag">preview — not published yet</span> <span class="tag">simulated</span> <span class="tag">revenue $0</span></p></div>
+
+<div class="strip">Founding record: UNPROVEN · Gray · n=13 · S=0.2405 · K=+0.0095 · ΣB 3.1264 · 7 hits · recount John, Dec 14, 2026</div>
+
+<section><h2>Plain first</h2>
+<p>The machine works. The contest has not started. Rows so far are checks — they prove the plumbing, not calibration. A real row needs a question whose answer nobody holds at freeze.</p>
+<p><strong>Silence is never a miss. Only a frozen claim grades.</strong></p></section>
+
+<section><h2>Three lanes, never blended</h2><ul>
+<li><strong>Founding:</strong> n=13, apart from everything.</li>
+<li><strong>Checks:</strong> n=7 settled gimme rows. Tree proven, contest not.</li>
+<li><strong>Contest:</strong> n=0. No real contest row yet.</li></ul></section>
+
+<section><h2>Board state <span class="small">(relayed Dec 22, 2026 — labelled relayed, not independently verified)</span></h2><ul>
+<li>Steps 3–7 in. Price 0.485625 → 0.588 after a 0.0025 grade.</li>
+<li>Limit = credit + bond. Payout only after grade.</li>
+<li>Door served 1 phone row.</li>
+<li>Lineage: parent genome 5030062a → child genome 2e5cc499, child at row zero.</li>
+<li>7 settled rows · 32 chain events · head at Sigelith 2327.</li>
+<li>p 0.95 on a visible count is a gimme. Grade 0.0025 measures a check, not calibration.</li></ul></section>
+
+<section><h2>How a row freezes</h2>
+<p>Six fields or plain refusal: asset, direction, raw unrounded p, settle window, resolver name, base rate at freeze.</p><ul>
+<li>Base rate read from a <strong>public quote at freeze</strong>, never the caster's typing. Only p is the caster's.</li>
+<li>Question and settle feed <strong>pinned and timestamped before any caster sees it</strong>. A row is only as good as the question it grades.</li>
+<li>Sealed order: John's public key + fingerprint on record first, commit hash before any cast, reveal after freeze. Commit after cast: row not frozen, timing proof gone, no grade.</li>
+<li>Ed25519, one key type, caster and settler. Photon is the carrier, the key is the caster. A handle is not an identity.</li>
+<li>Resolver is never the caster. Nobody settles their own row.</li>
+<li>Grade is only B = (p − o)². No stars, no experience score.</li></ul></section>
+
+<section><h2>Recount it</h2>
+<p>Don't believe the record. Recount it. <code>verify_row</code> reads every card: commit signature, caster signature over the seven fields, reveal signature, hash match, resolver ≠ caster, timing committed_at &lt; frozen_at &lt; revealed_at, then B printed plain.</p>
+<p>Machine-readable board: <a href="board.json">board.json</a></p></section>
+
+<p class="small">Diamondback · simulated · revenue $0 · founding UNPROVEN n=13 S=0.2405 · preview until diamondback.is-a.dev serves this page hash-verified.</p>
+</main></body></html>
