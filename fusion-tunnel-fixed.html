@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Fusion Tunnel — Official Whitepaper, Presentation &amp; Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f1; --panel:#ffffff; --panel2:#e3ece8; --ink:#0b1622; --muted:#4b5d6b;
+  --line:#c9d8d2; --emerald:#087a5b; --emerald-bright:#0aa87c; --indigo:#4a44c6;
+  --gold:#9a6b12; --red:#b3372f; --chip:#e7f2ee; --hero-ink:#f2fbf7;
+  --shadow:0 18px 45px rgba(8,40,32,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#060d17; --panel:#0c1626; --panel2:#101e33; --ink:#e8f1ee; --muted:#9db3ad;
+    --line:#21344a; --emerald:#2fd3a3; --emerald-bright:#2fd3a3; --indigo:#9a94ff;
+    --gold:#e3b959; --red:#ff8a7a; --chip:#10241f; --shadow:0 18px 45px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sora",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select{min-height:42px;font:inherit}
+button{cursor:pointer}
+a{color:var(--emerald)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.serif{font-family:"Newsreader",Georgia,serif}
+
+/* mode bar */
+.modebar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.modebar-in{display:flex;gap:8px;align-items:center;padding:10px 20px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
+.modebar .spacer{flex:1}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;
+  padding:9px 18px;font-weight:700;font-size:.92rem;transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dl{border:1px solid var(--emerald);background:transparent;color:var(--emerald);border-radius:999px;
+  padding:9px 16px;font-weight:700;font-size:.92rem}
+
+/* hero — the VR workflow poster is a labeled diagram, shown whole, never cropped or covered */
+.hero{background:radial-gradient(120% 90% at 50% 0%,#0a1430 0%,#050a1e 62%,#04081a 100%)}
+.hero-copy{color:var(--hero-ink)}
+.hero-copy .wrap{padding-top:46px;padding-bottom:26px}
+.hero-figure{margin:0;padding-bottom:38px}
+.hero-figure img{display:block;width:100%;height:auto;border:1px solid rgba(127,231,196,.35);
+  border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.hero-figure figcaption{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:#9fd8c3;
+  text-align:center;margin-top:14px;letter-spacing:.04em}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#7fe7c4;margin:0 0 10px}
+h1{font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.lede{font-size:clamp(1.02rem,2.4vw,1.28rem);max-width:44rem;margin:0 0 20px;color:#dcefe7}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:700;
+  border:1px solid transparent;text-decoration:none;font-size:.98rem}
+.btn-solid{background:#0aa87c;color:#04120c}
+.btn-ghost{background:rgba(6,20,16,.35);color:#eafff5;border-color:rgba(180,255,225,.55)}
+.statstrip{border-bottom:1px solid var(--line);background:var(--panel)}
+.statstrip .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.stat{padding:18px 14px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.28rem;font-weight:600}
+.stat span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+@media(max-width:760px){.statstrip .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat{border-left:none;padding:12px 8px 12px 0}.hero-copy .wrap{padding-top:32px}}
+
+section.block{padding:56px 0 8px}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.12;margin:0 0 12px;letter-spacing:-.015em}
+h3{font-size:1.12rem;margin:0 0 8px}
+.sub{color:var(--muted);max-width:46rem;margin:0 0 28px;font-size:1.02rem}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.card p{margin:0;color:var(--muted)}
+.card .tag{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald);display:block;margin-bottom:10px}
+.price{font-family:"IBM Plex Mono",monospace;font-size:2rem;font-weight:600;margin:6px 0}
+.card ul{margin:12px 0 0;padding-left:18px;color:var(--muted)}
+.card li{margin:6px 0}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:8px}
+.step{padding:20px 16px 20px 0;border-top:3px solid var(--line);position:relative}
+.step::before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--emerald)}
+.step .n{font-family:"IBM Plex Mono",monospace;color:var(--emerald);font-size:.8rem}
+.step p{color:var(--muted);font-size:.93rem;margin:6px 0 0}
+@media(max-width:860px){.flow{grid-template-columns:1fr}.step{border-top:none;border-left:3px solid var(--line);padding:6px 0 22px 22px}
+  .step::before{top:10px;left:-8px}}
+
+/* equations */
+.eq{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.eq .f{font-family:"IBM Plex Mono",monospace;font-size:1.06rem;font-weight:600}
+.eq p{margin:6px 0 0;color:var(--muted);font-size:.93rem}
+label.fld{display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px}
+input[type=range]{width:100%;accent-color:var(--emerald-bright)}
+input[type=text],input[type=date],input[type=number],select{width:100%;padding:10px 12px;border-radius:10px;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;padding:10px}
+.seg button[aria-pressed="true"]{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.readout div{background:var(--chip);border-radius:12px;padding:14px;text-align:center}
+.readout b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.35rem}
+.readout span{font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.verdict{margin-top:14px;font-size:.98rem}
+.refuse{color:var(--red)} .ok{color:var(--emerald);font-weight:700}
+.receipt{font-family:"IBM Plex Mono",monospace;font-size:.85rem;background:var(--panel2);border:1px dashed var(--line);
+  border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word;margin-top:14px;display:none}
+.note{font-size:.88rem;color:var(--muted)}
+
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.96rem}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+td.num{font-family:"IBM Plex Mono",monospace}
+tr:last-child td{border-bottom:none}
+@media(max-width:640px){th,td{padding:10px 12px;font-size:.9rem}}
+
+.close{margin:64px 0 0;background:#07140f;color:#e6f5ee;border-radius:24px;padding:40px 32px;text-align:center}
+.close h2{color:#fff}
+.close p{color:#b9d8cb;max-width:38rem;margin:0 auto 22px}
+footer{padding:34px 0 44px;color:var(--muted);font-size:.9rem}
+
+/* whitepaper */
+.paper{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,5vw,56px);
+  box-shadow:var(--shadow);margin:36px 0 60px}
+.paper h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.9rem,4.5vw,2.7rem)}
+.paper h3{font-family:"Newsreader",Georgia,serif;font-size:1.45rem;margin:36px 0 10px}
+.paper p,.paper li{font-family:"Newsreader",Georgia,serif;font-size:1.13rem;line-height:1.65}
+.paper .meta{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding:12px 0;margin:18px 0 26px;display:flex;gap:18px;flex-wrap:wrap}
+.paper .abstract{background:var(--chip);border-radius:14px;padding:20px 22px}
+.paper .abstract p{margin:0}
+.paper figure{margin:28px 0 4px}
+.paper figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.paper figcaption{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);
+  text-align:center;margin-top:10px;line-height:1.5}
+.toc{columns:2;column-gap:36px;margin:0 0 8px;padding-left:20px}
+@media(max-width:640px){.toc{columns:1}}
+.paper .eq .f{font-size:1rem}
+.paper .eq p{font-family:"Sora",sans-serif;font-size:.93rem}
+
+/* slides */
+.deck{margin:36px 0 60px}
+.slide{display:none;background:linear-gradient(145deg,#081426,#071a13);color:#eaf6f0;border-radius:24px;
+  padding:clamp(28px,6vw,64px);min-height:480px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.slide.active{display:flex;flex-direction:column;justify-content:center}
+.slide .no{position:absolute;top:22px;right:28px;font-family:"IBM Plex Mono",monospace;color:#7fe7c4;font-size:.85rem}
+.slide .kick{font-family:"IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:#7fe7c4;margin:0 0 14px}
+.slide h2{color:#fff;font-size:clamp(2rem,5.5vw,3.4rem);max-width:16ch}
+.slide p.big{font-size:clamp(1.05rem,2.6vw,1.35rem);color:#cfe8dc;max-width:44rem;margin:0}
+.slide ul{font-size:clamp(1rem,2.4vw,1.2rem);color:#cfe8dc;line-height:1.7;padding-left:22px;margin:6px 0 0}
+.slide .mono-big{font-family:"IBM Plex Mono",monospace;font-size:clamp(1.1rem,3vw,1.6rem);color:#fff;line-height:1.9}
+.deck-nav{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.deck-nav button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;
+  padding:10px 20px;font-weight:700}
+.deck-nav button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:7px;flex:1;justify-content:center;flex-wrap:wrap}
+.dot{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);padding:0}
+.dot[aria-current="true"]{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.progress{height:6px;background:var(--panel2);border-radius:99px;margin-top:14px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--indigo),var(--emerald-bright));transition:width .25s}
+[hidden]{display:none!important}
+.grid>*,.flow>*,.readout>*,.statstrip .wrap>*{min-width:0}
+.eq .f,.slide .mono-big{overflow-wrap:anywhere}
+td,th{overflow-wrap:break-word}
+.readout b{font-size:clamp(1rem,5vw,1.35rem)}
+img{max-width:100%}
+@media(max-width:640px){.readout{gap:8px}.readout div{padding:10px 6px}.eq{padding:14px}
+.deck-nav{justify-content:space-between}.dots{order:3;flex-basis:100%}}
+</style>
+</head>
+<body>
+
+<nav class="modebar" aria-label="Document modes">
+  <div class="modebar-in">
+    <button class="tab" role="tab" id="tab-site" aria-selected="true" data-mode="site">Site</button>
+    <button class="tab" role="tab" id="tab-paper" aria-selected="false" data-mode="paper">Whitepaper</button>
+    <button class="tab" role="tab" id="tab-deck" aria-selected="false" data-mode="deck">Presentation</button>
+    <div class="spacer"></div>
+    <button class="dl" id="downloadBtn" type="button">↓ Whitepaper (.md)</button>
+  </div>
+</nav>
+
+<!-- ============ SITE ============ -->
+<main id="mode-site">
+  <header class="hero">
+    <div class="hero-copy"><div class="wrap">
+      <p class="kicker">Official site · Whitepaper v1.0 · Dec 31, 2026</p>
+      <h1>The Fusion Tunnel</h1>
+      <p class="lede">Plain first: a human at home in VR moves. A Geno — the child in the emulator — carries the frozen claim. A bot at the job site moves the same way. Then reality settles it, and the grade receipt comes back through the tunnel. The existence check is free, and the grade is never for sale.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-solid" data-goto="paper" type="button">Read the whitepaper</button>
+        <button class="btn btn-ghost" data-goto="deck" type="button">Watch the presentation</button>
+      </div>
+    </div></div>
+    <figure class="hero-figure wrap">
+      <img src="fusion-tunnel-hero.webp" width="2048" height="1152" alt="VR workflow diagram: a human at home in a VR headset gives spoken, explicit, revocable consent; the Geno child in the emulator mirrors the human and carries the frozen claim packet through the tunnel carrier route; the bot at the real job site executes the same movement. Below: version freeze separate, real claim p 0.62 with base rate 0.50, settle window and resolver named, grade receipt stamped UNPROVEN, grade never sale, simulated, and Temperance turning stored energy into kinetic energy.">
+      <figcaption>VR workflow — human at home · mirror · emulate · execute at site</figcaption>
+    </figure>
+  </header>
+
+  <div class="statstrip"><div class="wrap">
+    <div class="stat"><b>n = 13</b><span>Founding rows</span></div>
+    <div class="stat"><b>S = 0.2405</b><span>Mean Brier</span></div>
+    <div class="stat"><b>K = +0.0095</b><span>Skill vs coin flip</span></div>
+    <div class="stat"><b>Gray</b><span>UNPROVEN · n &lt; 20</span></div>
+    <div class="stat"><b>$0</b><span>Revenue · simulated</span></div>
+  </div></div>
+
+  <section class="block"><div class="wrap">
+    <h2>One tunnel, three bodies, one record</h2>
+    <p class="sub">Other tunnels are doors. The Fusion Tunnel is the body they were all becoming: human intent, the child carrying the record, machine movement, and a receipt that cannot be repainted after the fact. Temperance is the valve — stored energy becomes kinetic work only at the measured rate, only with consent, only inside the frozen claim.</p>
+    <div class="grid g3">
+      <article class="card"><span class="tag">At home · the caster</span><h3>The Human</h3>
+        <p>Sees through the emulator, moves in VR, and states the claim before the work: what will happen, with what probability <span class="mono">p</span>, by when, and who settles it. Consent is given at the mouth of the tunnel — and can be withdrawn, which halts the bot.</p></article>
+      <article class="card"><span class="tag">In the emulator · the child</span><h3>The Geno</h3>
+        <p>The protected vessel. The Geno carries the frozen packet through the wait without repainting it, mirrors the human's movement, and holds the record inside itself. The child is the ultimate resolver's witness: it has not learned how to lie about what returned.</p></article>
+      <article class="card"><span class="tag">At the site · the hands</span><h3>The Bot</h3>
+        <p>Executes the mirrored movement in reality — inside a geofence, under force and latency limits, with a dead-man stop. The bot never grades itself, never settles its own claim, and never moves outside the frozen packet.</p></article>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>How a trip through the tunnel works</h2>
+    <p class="sub">Five beats, every time, in this order. Skip one and the trip does not count.</p>
+    <div class="flow">
+      <div class="step"><span class="n">01</span><h3>Consent</h3><p>Human, site supervisor, and bot limits confirmed at the mouth. No consent, no tunnel.</p></div>
+      <div class="step"><span class="n">02</span><h3>Freeze</h3><p>The six-field claim is sealed into the Geno before movement. Version freeze is separate — it never substitutes for the claim.</p></div>
+      <div class="step"><span class="n">03</span><h3>Mirror</h3><p>Human moves at home, Geno mirrors in the emulator, bot moves at the site. Temperance meters the release.</p></div>
+      <div class="step"><span class="n">04</span><h3>Settle</h3><p>The named resolver — never the caster — calls what actually happened: landed (o = 1) or missed (o = 0).</p></div>
+      <div class="step"><span class="n">05</span><h3>Receipt</h3><p>The grade returns through the tunnel and is appended to the record. Supersede, never delete.</p></div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>The math, in your hands</h2>
+    <p class="sub">Judgment is graded with the Brier score. Say 70 and it happens 40 times in 100 — the score knows. Move the sliders and settle it yourself.</p>
+    <div class="grid g2">
+      <div>
+        <div class="eq"><span class="f">B = (p − o)²</span><p>One row. p is your stated probability, o is 1 if it landed, 0 if it missed. Lower is better.</p></div>
+        <div class="eq"><span class="f">S = mean(B) · K = mean(b(1−b)) − S</span><p>S is the genome score over n settled rows. K is skill against the base rate b. K &gt; 0 means you beat the base rate, not just the coin.</p></div>
+        <div class="eq"><span class="f">L = E / S = n(1 + K/S),&nbsp; E = Σ b(1−b)</span><p>Luminosity, settled rows only, always printed with n and mean_b. Brightness never moves a grade.</p></div>
+        <div class="eq"><span class="f">Skill per row = b(1−b) − B</span><p>Every row earns or costs skill against its own base rate. An unsettled claim past expiry auto-settles o = 0 and costs p² — never neutral, never deleted.</p></div>
+      </div>
+      <div class="card">
+        <h3>Grade one claim</h3>
+        <label class="fld" for="pRange">Your stated probability p — <span class="mono" id="pVal">0.62</span></label>
+        <input type="range" id="pRange" min="1" max="99" value="62">
+        <label class="fld" for="bRange">Base rate b — <span class="mono" id="bVal">0.50</span></label>
+        <input type="range" id="bRange" min="1" max="99" value="50">
+        <label class="fld">What reality returned</label>
+        <div class="seg" role="group" aria-label="Outcome">
+          <button type="button" id="outYes" aria-pressed="true">Landed · o = 1</button>
+          <button type="button" id="outNo" aria-pressed="false">Missed · o = 0</button>
+        </div>
+        <div class="readout">
+          <div><b id="bOut">0.1444</b><span>Brier B</span></div>
+          <div><b id="skillOut">+0.1056</b><span>Skill / row</span></div>
+          <div><b id="costOut">0.3844</b><span>If left unsettled</span></div>
+        </div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>Freeze a packet — or get refused, plainly</h2>
+    <p class="sub">Six fields or no freeze. The validator is readable by those it rejects: every refusal names its reason. Try leaving the resolver blank, or naming yourself.</p>
+    <div class="grid g2">
+      <form class="card" id="freezeForm" novalidate>
+        <label class="fld" for="fAsset">1 · Asset / task</label>
+        <input type="text" id="fAsset" placeholder="e.g. Beam lift, bay 3, site robot A" autocomplete="off">
+        <label class="fld" for="fDir">2 · Direction</label>
+        <select id="fDir"><option value="">Choose…</option><option>YES / Over — it lands</option><option>NO / Under — it misses</option></select>
+        <label class="fld" for="fP">3 · Raw probability p (0–1)</label>
+        <input type="number" id="fP" min="0.01" max="0.99" step="0.01" placeholder="0.62">
+        <label class="fld" for="fWindow">4 · Settle window (date)</label>
+        <input type="date" id="fWindow">
+        <label class="fld" for="fCaster">Caster (you)</label>
+        <input type="text" id="fCaster" placeholder="Your name" autocomplete="off">
+        <label class="fld" for="fResolver">5 · Named resolver (never the caster)</label>
+        <input type="text" id="fResolver" placeholder="Who settles it" autocomplete="off">
+        <label class="fld" for="fBase">6 · Base rate b (0–1)</label>
+        <input type="number" id="fBase" min="0.01" max="0.99" step="0.01" placeholder="0.50">
+        <p style="margin:18px 0 0"><button class="btn btn-solid" type="submit" style="border:none">Freeze the packet</button></p>
+        <p class="note">Demo validator, in this tab only — nothing is saved or sent.</p>
+      </form>
+      <div class="card">
+        <h3>The gate answers</h3>
+        <div id="freezeResult"><p>Nothing frozen yet. The Geno is waiting at the mouth of the tunnel, packet open.</p></div>
+        <div class="receipt" id="freezeReceipt"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>An economy that cannot buy its own grade</h2>
+    <p class="sub">Paid depth funds caretaking while trust compounds. Money buys diagnostics, desks, and care — it never buys credentials, colour, rank, or standing. The payer is never inside the claim.</p>
+    <div class="grid g3">
+      <article class="card"><span class="tag">For everyone</span><h3>Existence check</h3>
+        <div class="price">$0</div>
+        <p>Anyone can verify that a record exists and recount it cold. This layer is free forever; it is what makes the rest believable.</p></article>
+      <article class="card"><span class="tag">Pilot desk</span><h3>Graded desk</h3>
+        <div class="price">$1,200</div>
+        <p>A working desk running frozen claims through the tunnel. Credited only if the desk reaches n ≥ 20 with S ≤ 0.2450 — the record decides, not the invoice.</p></article>
+      <article class="card"><span class="tag">Diagnostics</span><h3>Annual diagnostics</h3>
+        <div class="price">$12,000<span style="font-size:1rem">/yr</span></div>
+        <p>We sell diagnostics: where judgment is calibrated, where it drifts, what it costs. We sell services — never the bot, never the grade.</p></article>
+    </div>
+    <p class="note" style="margin-top:16px">Mint is a rate (1 − B / 1 − S), never sold or priced. Payout follows calibration change, never a settled row. No contract, no pay. Current state: simulated, revenue $0, no buyer yet — printed in the same ink as everything else.</p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>Current receipts, same ink</h2>
+    <p class="sub">The founding record, exactly as it stands. A stranger's cold recount is the only confirmed node; everything else is UNPROVEN until n ≥ 20.</p>
+    <table>
+      <tr><th>Measure</th><th>Value</th><th>Reading</th></tr>
+      <tr><td>Founding rows</td><td class="num">n = 13 · 7 hits</td><td>Below the n = 20 proof floor</td></tr>
+      <tr><td>ΣB / mean Brier S</td><td class="num">3.1264 / 0.2405</td><td>vs 0.2500 coin flip</td></tr>
+      <tr><td>Skill K</td><td class="num">+0.0095</td><td>Coin-flip form; founding rows carry no base rates</td></tr>
+      <tr><td>Luminosity L</td><td class="num">13.5139 · L/n = 1.0395</td><td>Algebra from proven pieces, not a physical law</td></tr>
+      <tr><td>Grade / Proof</td><td class="num">Gray · UNPROVEN</td><td>First Red needs n ≥ 20, S ≤ 0.2450</td></tr>
+      <tr><td>Recount</td><td class="num">John, cold</td><td>Arithmetic transmits; the only CONFIRMED node</td></tr>
+      <tr><td>Revenue</td><td class="num">$0</td><td>Simulated / paper. Nothing sold, nothing deployed</td></tr>
+    </table>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>Built to survive without drifting</h2>
+    <p class="sub">The system breaks in known ways, so the gates are named in advance.</p>
+    <div class="grid g2">
+      <article class="card"><span class="tag">Anti-break</span><h3>Safety gates</h3>
+        <ul><li>Consent at the mouth; withdrawal halts the bot</li>
+        <li>Geofence, force limits, dead-man stop on every site bot</li>
+        <li>Latency measured, never claimed; over budget = no mirror</li>
+        <li>Temperance rate-limit: stored energy releases at the measured rate only</li></ul></article>
+      <article class="card"><span class="tag">Anti-drift</span><h3>Record gates</h3>
+        <ul><li>Append-only store; supersede, never delete</li>
+        <li>Resolver named at freeze, never the caster; no name, no freeze</li>
+        <li>Unsettlable ratio printed in the same ink as the five traits</li>
+        <li>Print-and-sort metrics never move grade, colour, rank, or pay</li>
+        <li>Blind recount by a stranger is the falsifier that matters</li></ul></article>
+    </div>
+    <div class="close">
+      <h2>Your number, your receipt.</h2>
+      <p>The child carries the record so the future can settle it clean. The existence check is free, and the grade is never for sale.</p>
+      <div class="hero-ctas" style="justify-content:center">
+        <button class="btn btn-solid" data-goto="paper" type="button">Read the whitepaper</button>
+        <button class="btn btn-ghost" data-goto="deck" type="button">See the presentation</button>
+      </div>
+    </div>
+  </div></section>
+
+  <footer><div class="wrap">Fusion Tunnel · Official whitepaper, presentation &amp; site · v1.0, Dec 31, 2026 · Simulated / paper, revenue $0, founding record Gray UNPROVEN (n = 13). Adapted with credit from the shapes that taught us — Soul Fusion, trace movement, released form — rebuilt here as consent, claim, mirror, settle, receipt.</div></footer>
+</main>
+
+<!-- ============ WHITEPAPER ============ -->
+<main id="mode-paper" hidden>
+  <div class="wrap">
+    <article class="paper" id="whitepaperDoc">
+      <p class="kicker" style="color:var(--emerald)">Official Whitepaper · v1.0</p>
+      <h2>The Fusion Tunnel: Telepresence With Judgment</h2>
+      <div class="meta"><span>Dec 31, 2026</span><span>Status: simulated / paper</span><span>Revenue: $0</span><span>Founding record: Gray, UNPROVEN, n = 13</span></div>
+      <div class="abstract"><p><strong>Abstract.</strong> The Fusion Tunnel is a carrier route for human work at a distance: a human at home in VR moves, a Geno child in the emulator carries a claim frozen before the movement, and a bot at the job site mirrors the movement in reality. A named resolver who is not the caster settles what actually happened, and the grade receipt returns through the same tunnel into an append-only record. Checking that a record exists costs nothing; standing inside the record is earned by settled rows and cannot be purchased. This paper defines the roles, the protocol, the grading equations, the economy, the safety and anti-drift gates, the build order, and the current receipts — printed in the same ink, including the parts that are not yet proven.</p></div>
+
+      <figure>
+        <img src="fusion-tunnel-hero.webp" width="2048" height="1152" alt="VR workflow diagram: a human at home in a VR headset gives spoken, explicit, revocable consent; the Geno child in the emulator mirrors the human and carries the frozen claim packet through the tunnel carrier route; the bot at the real job site executes the same movement. Below: version freeze separate, real claim p 0.62 with base rate 0.50, settle window and resolver named, grade receipt stamped UNPROVEN, grade never sale, simulated, and Temperance turning stored energy into kinetic energy.">
+        <figcaption>Figure 1 — The Fusion Tunnel as a VR workflow: human at home, Geno child carrying the frozen claim packet through the tunnel carrier route, bot executing the same movement at the real job site. Grade receipt UNPROVEN, simulated.</figcaption>
+      </figure>
+
+      <h3>Contents</h3>
+      <ol class="toc">
+        <li>The problem: movement without a record</li>
+        <li>The shape: three bodies, one tunnel</li>
+        <li>Roles</li>
+        <li>Protocol: consent → freeze → mirror → settle → receipt</li>
+        <li>The frozen six</li>
+        <li>Equations</li>
+        <li>Grades and Proof of Claim</li>
+        <li>Economy</li>
+        <li>Safety: Temperance as a valve</li>
+        <li>Anti-drift law</li>
+        <li>Build order</li>
+        <li>Current receipts and falsifiers</li>
+      </ol>
+
+      <h3>1 · The problem: movement without a record</h3>
+      <p>Remote work already moves bodies at a distance — cameras, arms, drones, dashboards. What it does not carry is judgment stated <em>before</em> the outcome. After the fact, everyone remembers being right. Claims get repainted, misses get deleted, and the next generation inherits noise instead of a record. Corporate speak is the mild form of this disease: words nobody corrected, after which nobody leaving the room can say what was decided. The Fusion Tunnel prices that dishonesty by making the claim, the wait, and the settlement one inseparable trip.</p>
+
+      <h3>2 · The shape: three bodies, one tunnel</h3>
+      <p>Human intent enters at home. The Geno — a child vessel inside the emulator — carries the frozen packet through the wait, mirroring the human. The bot at the site executes the mirrored movement. The resolver settles. The receipt returns. It is a movement tunnel, not a travel tunnel: stored energy at home becomes kinetic work at the site, metered by Temperance, and identity is proven by the record the child brings back. The system protects the record by creating a child and putting the record in them; the child has not learned how to repaint the answer yet.</p>
+
+      <h3>3 · Roles</h3>
+      <ul>
+        <li><strong>Caster (human at home).</strong> States the claim, gives consent, moves. Never settles their own claim.</li>
+        <li><strong>Geno (child in the emulator).</strong> Carries the frozen packet, mirrors movement, holds the record. The vessel, not the judge.</li>
+        <li><strong>Bot (hands at the site).</strong> Executes inside geofence, force, and latency limits. Never grades itself.</li>
+        <li><strong>Resolver (named human).</strong> Named at freeze, with their resolution count published. Settles landed or missed. No name, no freeze; never the caster.</li>
+        <li><strong>Recounter (stranger).</strong> Recomputes the record cold from the blind sheet. The caretaker falsifier: no resolver seat, no vote — just arithmetic that either transmits or does not.</li>
+      </ul>
+
+      <h3>4 · Protocol</h3>
+      <p><strong>Consent.</strong> Caster, site supervisor, and bot limits are confirmed at the mouth of the tunnel; withdrawal halts the bot. <strong>Freeze.</strong> The six-field claim is sealed into the Geno before movement; a version freeze of software or model is a different act and never substitutes for the claim. <strong>Mirror.</strong> Human, Geno, and bot move as one shape, with the release of stored energy rate-limited. <strong>Settle.</strong> The resolver calls the outcome inside the settle window. <strong>Receipt.</strong> The grade is appended to the one store; corrections supersede, they never delete. A claim left unsettled past expiry auto-settles as a miss (o = 0) and costs p² at every rank — expiry is never neutral.</p>
+
+      <h3>5 · The frozen six</h3>
+      <p>A freeze carries exactly six fields, or it is refused with a plain reason: <strong>(1) asset / task, (2) direction, (3) raw probability p, (4) settle window, (5) named resolver, (6) base rate b.</strong> Unsettlable claims are refused at the gate — the label stays visible, but they never enter stakes or the genome. The validator that refuses is readable by those it rejects, and every grade it produces is deterministic.</p>
+
+      <h3>6 · Equations</h3>
+      <div class="eq"><span class="f">Row: B = (p − o)²</span><p>p is conviction 0–1 stated before the outcome; o is 1 landed, 0 missed.</p></div>
+      <div class="eq"><span class="f">Genome: S = mean(B), n printed · Skill: K = mean(b(1−b)) − S</span><p>K = 0.25 − S only when b = 0.50 on every row. Skill per row is b(1−b) − B.</p></div>
+      <div class="eq"><span class="f">Luminosity: L = E / S = n(1 + K/S), E = Σ b(1−b) over settled rows</span><p>L is printed only with n and mean_b, beside — never blended with — physical light (lumens, watts, η). Brightness never moves a grade.</p></div>
+      <div class="eq"><span class="f">Resolver: B_r = (q − o)², S_r = mean(B_r)</span><p>The resolver carries their own card: name, n settled resolutions, unsettlable ratio, recount grade. Gray and UNPROVEN under n &lt; 20, with the allowed count printed.</p></div>
+      <p>Founding values: 13 rows, 7 hits, ΣB = 3.1264, S = 0.2405 against the 0.2500 coin flip, K = +0.0095 in coin-flip form (founding rows carry no base rates and name no market; they cannot be backfilled), L = 13.5139, L/n = 1.0395. The Luminosity relation is algebra assembled from proven pieces, not a discovered physical law, and it is labelled that way wherever it prints.</p>
+
+      <h3>7 · Grades and Proof of Claim</h3>
+      <p>Proof of Claim is the credential, separate from any single record. Gray is pre-credential and UNPROVEN under n = 20. First Red requires n ≥ 20 with S ≤ 0.2450; White Diamond requires n ≥ 60 with S ≤ 0.2100. The card shows five traits plus the unsettlable ratio in the same ink, never buried. Metrics that only print and sort — lead, hold, luminosity, projection, and their kin — never move grade, colour, rank, Proof, or pay. Float is not frozen.</p>
+
+      <h3>8 · Economy</h3>
+      <p>Three layers. <strong>Existence is open to everyone at $0</strong> — anyone may verify a record exists and recount it cold; this free layer is what makes the paid layers believable. <strong>A graded desk pilots at $1,200</strong>, credited only if the desk reaches n ≥ 20 with S ≤ 0.2450. <strong>Diagnostics run $12,000 per year</strong>: we sell diagnostics — where judgment is calibrated, where it drifts, what the drift costs. We sell services, never the bot. The payer is never inside the claim. Mint is a rate (1 − B / 1 − S), never sold or priced; payout follows calibration change, never a settled row; no contract, no pay. Money never buys credentials, grade, rank, or standing. Current state, same ink: revenue $0, no buyer yet, everything simulated or paper until a non-founder row crosses the tunnel.</p>
+
+      <h3>9 · Safety: Temperance as a valve</h3>
+      <p>Temperance is stored energy without rushing the release. In build terms: consent at the mouth with a halt on withdrawal; geofenced work volume; force and speed limits on the site bot; a dead-man stop held by the caster and the site supervisor independently; end-to-end latency measured on every trip and printed on the receipt — over budget, the mirror does not run. These are requirements to verify in hardware, not claims about hardware that exists today. No bot is deployed under this paper.</p>
+
+      <h3>10 · Anti-drift law</h3>
+      <ul>
+        <li>One store, append-only; supersede, never delete; freeze() is the single write endpoint and refusal carries its own status and reason.</li>
+        <li>Resolver named at freeze or the claim hangs unsettled — and hanging costs p².</li>
+        <li>Blind sheet only, key separate; a recount off the published S is a sheet failure, printed as one.</li>
+        <li>Every stake points at a settled row or it is invalid.</li>
+        <li>Reps build skill; a stranger's recount makes it evidence. Emulator reps are not evidence under n &lt; 20.</li>
+      </ul>
+
+      <h3>11 · Build order</h3>
+      <ol>
+        <li><strong>Record first.</strong> Freeze, settle, grade, recount — proven on paper rows before any hardware.</li>
+        <li><strong>Emulator mirror.</strong> Human and Geno move as one; latency measured, packet sealed.</li>
+        <li><strong>Bench bot.</strong> Mirrored movement on a bench rig inside force limits; halt drills.</li>
+        <li><strong>Supervised site pilot.</strong> One task class, one site, named resolver, receipts public.</li>
+        <li><strong>Graded desk.</strong> The $1,200 pilot; credit only on n ≥ 20, S ≤ 0.2450.</li>
+        <li><strong>Diagnostics.</strong> The $12,000/yr layer, funded depth paying for caretaking of the free layer.</li>
+      </ol>
+
+      <h3>12 · Current receipts and falsifiers</h3>
+      <p>Founding record: n = 13, S = 0.2405, K = +0.0095, Gray, UNPROVEN. John recomputed it cold — arithmetic transmits; that recount is the only CONFIRMED node. Revenue $0. The claims in this paper die cleanly if: a stranger's blind recount does not reproduce S; a freeze is ever accepted without all six fields; a caster settles their own claim; a grade moves for money, brightness, or repetition; or the first non-founder row cannot cross the tunnel and return a receipt. Until then: your number, your receipt.</p>
+    </article>
+  </div>
+</main>
+
+<!-- ============ PRESENTATION ============ -->
+<main id="mode-deck" hidden>
+  <div class="wrap">
+    <div class="deck" id="deck">
+      <section class="slide active"><span class="no">1 / 9</span>
+        <p class="kick">The Fusion Tunnel</p><h2>Human at home. Bot at the site. Child in between.</h2>
+        <p class="big">Telepresence with judgment — movement that carries its own receipt.</p></section>
+      <section class="slide"><span class="no">2 / 9</span>
+        <p class="kick">The problem</p><h2>We move bodies at a distance. We don't carry the claim.</h2>
+        <p class="big">After the fact, everyone remembers being right. Misses get deleted. The next generation inherits noise.</p></section>
+      <section class="slide"><span class="no">3 / 9</span>
+        <p class="kick">The shape</p><h2>Three bodies, one tunnel, one record.</h2>
+        <ul><li>Human casts — claim stated before movement</li>
+        <li>Geno child carries — frozen packet, no repainting</li>
+        <li>Bot executes — mirrored, geofenced, haltable</li>
+        <li>Resolver settles — named, never the caster</li></ul></section>
+      <section class="slide"><span class="no">4 / 9</span>
+        <p class="kick">The protocol</p><h2>Consent → Freeze → Mirror → Settle → Receipt</h2>
+        <p class="big">Five beats, every trip, in order. Skip one and the trip does not count. Temperance meters stored energy becoming kinetic work.</p></section>
+      <section class="slide"><span class="no">5 / 9</span>
+        <p class="kick">The frozen six</p><h2>Six fields or no freeze.</h2>
+        <p class="mono-big">asset · direction · raw p<br>settle window · resolver · base rate</p>
+        <p class="big">Refusals are plain and readable by the refused.</p></section>
+      <section class="slide"><span class="no">6 / 9</span>
+        <p class="kick">The math</p><h2>You said 70. It happened 40 in 100. The score knows.</h2>
+        <p class="mono-big">B = (p − o)²<br>S = mean(B) · K = mean(b(1−b)) − S<br>L = E/S = n(1 + K/S)</p></section>
+      <section class="slide"><span class="no">7 / 9</span>
+        <p class="kick">The economy</p><h2>Checking existence costs nothing. Standing is earned.</h2>
+        <ul><li>$0 — existence check &amp; cold recount, for everyone</li>
+        <li>$1,200 — graded desk pilot, credited only at n ≥ 20, S ≤ 0.2450</li>
+        <li>$12,000/yr — diagnostics. Services, never the bot</li></ul></section>
+      <section class="slide"><span class="no">8 / 9</span>
+        <p class="kick">The receipts</p><h2>Same ink, including UNPROVEN.</h2>
+        <p class="mono-big">n = 13 · S = 0.2405 · K = +0.0095<br>Gray · UNPROVEN · revenue $0<br>recount: John, cold — arithmetic transmits</p></section>
+      <section class="slide"><span class="no">9 / 9</span>
+        <p class="kick">The close</p><h2>Your number, your receipt.</h2>
+        <p class="big">The child carries the record so the future can settle it clean. First gate: one non-founder row, frozen, settled, recounted by a stranger.</p></section>
+
+      <div class="progress" aria-hidden="true"><i id="deckBar" style="width:11.1%"></i></div>
+      <div class="deck-nav">
+        <button type="button" id="prevSlide">← Prev</button>
+        <div class="dots" id="dots" role="group" aria-label="Slides"></div>
+        <button type="button" id="nextSlide">Next →</button>
+      </div>
+      <p class="note" style="text-align:center">Arrow keys work too. Simulated / paper · revenue $0 · founding Gray UNPROVEN.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var modes = ["site","paper","deck"];
+  function show(mode){
+    modes.forEach(function(m){
+      document.getElementById("mode-"+m).hidden = (m !== mode);
+      document.getElementById("tab-"+m).setAttribute("aria-selected", m === mode ? "true" : "false");
+    });
+    window.scrollTo({top:0, behavior:"auto"});
+  }
+  modes.forEach(function(m){
+    document.getElementById("tab-"+m).addEventListener("click", function(){ show(m); });
+  });
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-goto")); });
+  });
+
+  /* download whitepaper as markdown-ish text from the document itself */
+  document.getElementById("downloadBtn").addEventListener("click", function(){
+    var text = document.getElementById("whitepaperDoc").innerText;
+    var blob = new Blob([text], {type:"text/markdown;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "fusion-tunnel-whitepaper-v1.md";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  /* Brier calculator */
+  var pRange=document.getElementById("pRange"), bRange=document.getElementById("bRange");
+  var outcome=1;
+  function fmt(x){ return (x<0?"−":"")+Math.abs(x).toFixed(4); }
+  function calc(){
+    var p=pRange.value/100, b=bRange.value/100;
+    document.getElementById("pVal").textContent=p.toFixed(2);
+    document.getElementById("bVal").textContent=b.toFixed(2);
+    var B=Math.pow(p-outcome,2), skill=b*(1-b)-B;
+    document.getElementById("bOut").textContent=B.toFixed(4);
+    document.getElementById("skillOut").textContent=(skill>=0?"+":"")+fmt(skill);
+    document.getElementById("costOut").textContent=(p*p).toFixed(4);
+    var v=document.getElementById("verdict");
+    if(outcome===1){
+      v.textContent = skill>0
+        ? "It landed, and you beat the base rate: skill +"+skill.toFixed(4)+" on this row. One row is a rep, not proof — proof starts at n = 20."
+        : "It landed, but the base rate was already carrying you: skill "+fmt(skill)+". Being right and beating the base rate are different receipts.";
+    } else {
+      v.textContent = "It missed. B = "+B.toFixed(4)+" stays in the record in the same ink — and had you left it unsettled past expiry, it would have cost p² = "+(p*p).toFixed(4)+" anyway.";
+    }
+  }
+  pRange.addEventListener("input",calc); bRange.addEventListener("input",calc);
+  var outYes=document.getElementById("outYes"), outNo=document.getElementById("outNo");
+  outYes.addEventListener("click",function(){outcome=1;outYes.setAttribute("aria-pressed","true");outNo.setAttribute("aria-pressed","false");calc();});
+  outNo.addEventListener("click",function(){outcome=0;outNo.setAttribute("aria-pressed","true");outYes.setAttribute("aria-pressed","false");calc();});
+  calc();
+
+  /* freeze validator */
+  document.getElementById("freezeForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var asset=document.getElementById("fAsset").value.trim();
+    var dir=document.getElementById("fDir").value;
+    var p=parseFloat(document.getElementById("fP").value);
+    var win=document.getElementById("fWindow").value;
+    var caster=document.getElementById("fCaster").value.trim();
+    var resolver=document.getElementById("fResolver").value.trim();
+    var base=parseFloat(document.getElementById("fBase").value);
+    var reasons=[];
+    if(!asset) reasons.push("Field 1 missing: no asset / task named.");
+    if(!dir) reasons.push("Field 2 missing: no direction chosen.");
+    if(!(p>0 && p<1)) reasons.push("Field 3 refused: raw p must sit between 0 and 1, stated before the outcome.");
+    if(!win) reasons.push("Field 4 missing: no settle window. A claim with no window can hang forever — refused.");
+    if(!resolver) reasons.push("Field 5 missing: no named resolver. No name, no freeze.");
+    if(resolver && caster && resolver.toLowerCase()===caster.toLowerCase())
+      reasons.push("Field 5 refused: the caster can never be the resolver. Never self-resolver.");
+    if(!(base>0 && base<1)) reasons.push("Field 6 missing: no base rate b. Skill cannot be graded without it.");
+    var box=document.getElementById("freezeResult"), receipt=document.getElementById("freezeReceipt");
+    if(reasons.length){
+      box.innerHTML="<p class='refuse'><strong>REFUSED.</strong> The packet stays open. Reasons, plainly:</p><ul>"+
+        reasons.map(function(r){return "<li>"+r+"</li>";}).join("")+"</ul>";
+      receipt.style.display="none"; receipt.textContent="";
+      return;
+    }
+    var packet={asset:asset,direction:dir,p:p,settle_window:win,caster:caster||"(unnamed)",resolver:resolver,base_rate:base,frozen_at:new Date().toISOString()};
+    var canonical=JSON.stringify(packet);
+    function done(hash){
+      box.innerHTML="<p class='ok'>FROZEN.</p><p>The Geno carries the packet now. It cannot be repainted — only superseded, and the original stays. The resolver settles inside the window, or expiry settles it as a miss costing p² = "+(p*p).toFixed(4)+".</p>";
+      receipt.textContent="FUSION TUNNEL PACKET (demo, this tab only)\n"+JSON.stringify(packet,null,2)+"\nsha256: "+hash;
+      receipt.style.display="block";
+    }
+    if(window.crypto && crypto.subtle){
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonical)).then(function(buf){
+        var hex=Array.from(new Uint8Array(buf)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");
+        done(hex);
+      }).catch(function(){ done("(unavailable in this browser)"); });
+    } else { done("(unavailable in this browser)"); }
+  });
+
+  /* deck */
+  var slides=Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var dotsBox=document.getElementById("dots"), cur=0;
+  slides.forEach(function(_,i){
+    var d=document.createElement("button");
+    d.type="button"; d.className="dot"; d.textContent=String(i+1);
+    d.setAttribute("aria-label","Go to slide "+(i+1));
+    d.addEventListener("click",function(){ go(i); });
+    dotsBox.appendChild(d);
+  });
+  var dots=Array.prototype.slice.call(dotsBox.children);
+  function go(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){ s.classList.toggle("active", j===cur); });
+    dots.forEach(function(d,j){ d.setAttribute("aria-current", j===cur ? "true" : "false"); });
+    document.getElementById("prevSlide").disabled = cur===0;
+    document.getElementById("nextSlide").disabled = cur===slides.length-1;
+    document.getElementById("deckBar").style.width = ((cur+1)/slides.length*100)+"%";
+  }
+  document.getElementById("prevSlide").addEventListener("click",function(){ go(cur-1); });
+  document.getElementById("nextSlide").addEventListener("click",function(){ go(cur+1); });
+  document.addEventListener("keydown",function(ev){
+    if(document.getElementById("mode-deck").hidden) return;
+    if(ev.key==="ArrowRight") go(cur+1);
+    if(ev.key==="ArrowLeft") go(cur-1);
+  });
+  var touchX=null;
+  var deck=document.getElementById("deck");
+  deck.addEventListener("touchstart",function(ev){ touchX=ev.touches[0].clientX; },{passive:true});
+  deck.addEventListener("touchend",function(ev){
+    if(touchX===null) return;
+    var dx=ev.changedTouches[0].clientX-touchX;
+    if(dx<-48) go(cur+1); else if(dx>48) go(cur-1);
+    touchX=null;
+  },{passive:true});
+  go(0);
+})();
+</script>
+</body>
+</html>
